@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal Brief — Nyaya</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nyaya_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+</head>
+<body class="page-results">
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header class="site-header no-print">
+    <div class="header-inner">
+      <div class="header-left-group">
+        <a href="/" class="back-link" title="Back to consultation desk">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5" /><path d="m12 19-7-7 7-7" />
+          </svg>
+          <span class="btn-label-hide-sm">New inquiry</span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <a href="/" class="brand brand-compact" aria-label="Nyaya home">
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18" />
+              <path d="M5 7h14" />
+              <path d="M7 21h10" />
+              <path d="M5 7l-2.5 6a3.5 3.5 0 0 0 5 0L5 7z" />
+              <path d="M19 7l-2.5 6a3.5 3.5 0 0 0 5 0L19 7z" />
+            </svg>
+          </span>
+          <span class="brand-name">Nyaya</span>
+        </a>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" class="icon-text-btn" id="copyBriefBtn" onclick="copyAnalysis()" title="Copy briefing text">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span id="copyBtnText" class="btn-label-hide-sm">Copy</span>
+        </button>
+
+        <button type="button" class="icon-text-btn" onclick="downloadBrief()" title="Download briefing as text file">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="btn-label-hide-sm">Download</span>
+        </button>
+
+        <button type="button" class="icon-text-btn" onclick="window.print()" title="Print or save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span class="btn-label-hide-sm">Print / PDF</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Switch color theme" title="Toggle reading theme">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" /><path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" /><path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════ MAIN REPORT ══════════════ -->
+  <main class="report-main">
+
+    <!-- Multi-stage calm loading view -->
+    <section id="loadingCard" class="loading-sheet" aria-live="polite">
+      <div class="loading-eyebrow">Preparing your brief</div>
+      <h2>Reviewing Indian statutes…</h2>
+      <p class="loading-sub" id="loadingSubtext">Matching your situation against indexed Acts and provisions.</p>
+
+      <ol class="loading-stages" id="loadingStages">
+        <li class="stage active" data-stage="0">
+          <span class="stage-dot"></span>
+          <span>Reading key facts from your note</span>
+        </li>
+        <li class="stage" data-stage="1">
+          <span class="stage-dot"></span>
+          <span>Searching indexed statutory sections</span>
+        </li>
+        <li class="stage" data-stage="2">
+          <span class="stage-dot"></span>
+          <span>Organizing remedies &amp; readiness checklist</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Error View -->
+    <section id="errorCard" class="error-sheet" hidden>
+      <div class="error-sheet-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+      </div>
+      <h2>Could not complete this brief</h2>
+      <p id="errorMessage">Unable to load your legal analysis.</p>
+      <div class="error-sheet-actions">
+        <a href="/" class="btn-submit" style="text-decoration: none;">Return to consultation desk</a>
+      </div>
+    </section>
+
+    <!-- Full Report Article -->
+    <article id="reportContent" class="brief-shell" hidden>
+
+      <!-- Print-only masthead -->
+      <div class="print-masthead">
+        <strong>NYAYA — INDIAN LEGAL GUIDANCE BRIEF</strong>
+        <span id="printDate"></span>
+      </div>
+
+      <!-- Sticky Section Jump Navigation -->
+      <nav class="brief-toc no-print" aria-label="Jump to section">
+        <a href="#sec-overview" class="toc-link active" data-target="sec-overview">Overview</a>
+        <a href="#sec-actions" class="toc-link" data-target="sec-actions">Action Plan</a>
+        <a href="#sec-basis" class="toc-link" data-target="sec-basis">Statutory Basis</a>
+        <a href="#sec-evidence" class="toc-link" data-target="sec-evidence">Readiness</a>
+        <a href="#sec-clauses" class="toc-link" data-target="sec-clauses">Cited Text</a>
+      </nav>
+
+      <!-- Briefing Header & Meta -->
+      <header class="brief-header">
+        <div class="brief-meta-row">
+          <div class="brief-tags">
+            <span class="matter-tag" id="resultRisk">General</span>
+            <span class="source-tag" id="resultRagSource">Statutory lookup</span>
+          </div>
+          <span class="brief-date" id="reportDate"></span>
+        </div>
+
+        <h1 class="brief-title" id="resultLaw">—</h1>
+
+        <div class="citation-strip">
+          <div class="citation-left">
+            <span class="citation-label">Relevant provision(s)</span>
+            <span class="citation-code" id="resultSection">—</span>
+          </div>
+          <div class="citation-right no-print">
+            <div class="relevance-pill" id="relevancePill" hidden>
+              <span class="relevance-label">Match</span>
+              <span class="relevance-value" id="ragSimilarity">—</span>
+            </div>
+            <button type="button" class="btn-mini-copy" onclick="copyCitation()" title="Copy statutory citation">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copy citation</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Echoed Situation -->
+        <blockquote class="situation-quote">
+          <div class="quote-top">
+            <span class="quote-label">Your note</span>
+            <button type="button" class="quote-edit-link no-print" onclick="focusRefineBox()">Refine facts</button>
+          </div>
+          <p id="resultQueryEcho"></p>
+        </blockquote>
+      </header>
+
+      <!-- 1. Overview / Assessment -->
+      <section class="brief-section" id="sec-overview">
+        <div class="section-heading-row">
+          <span class="section-num">01</span>
+          <h2>Plain-language assessment</h2>
+        </div>
+        <div class="opinion-prose" id="resultAnswer">—</div>
+      </section>
+
+      <!-- 2. Interactive Action Plan -->
+      <section class="brief-section" id="sec-actions">
+        <div class="section-heading-row section-heading-split">
+          <div class="heading-left">
+            <span class="section-num">02</span>
+            <h2>Suggested next steps</h2>
+          </div>
+          <div class="checklist-progress no-print" id="actionProgressWrap" hidden>
+            <div class="mini-progress-track" aria-hidden="true">
+              <div class="mini-progress-fill" id="actionProgressFill"></div>
+            </div>
+            <span class="mini-progress-text" id="actionProgressText">0 of 0 done</span>
+          </div>
+        </div>
+        <p class="section-note no-print">Check off items as you go—your progress stays saved on this device.</p>
+        <div class="interactive-checklist" id="resultSolutionList"></div>
+      </section>
+
+      <!-- 3 & 4. Statutory Basis + Evidence Checklist -->
+      <div class="brief-split-grid">
+        <section class="brief-section brief-card-pane" id="sec-basis">
+          <div class="section-heading-row">
+            <span class="section-num">03</span>
+            <h2>Statutory basis &amp; rights</h2>
+          </div>
+          <div class="basis-prose" id="resultBasis">—</div>
+        </section>
+
+        <section class="brief-section brief-card-pane" id="sec-evidence">
+          <div class="section-heading-row section-heading-split">
+            <div class="heading-left">
+              <span class="section-num">04</span>
+              <h2>Readiness &amp; conditions</h2>
+            </div>
+            <span class="readiness-tally no-print" id="evidenceTally"></span>
+          </div>
+          <div class="interactive-checklist compact" id="resultConditionsList"></div>
+        </section>
+      </div>
+
+      <!-- 5. Retrieved Statutory Clauses -->
+      <section class="brief-section" id="sec-clauses">
+        <div class="clauses-bar">
+          <button type="button" class="clauses-summary-btn" id="clausesMasterToggle" onclick="toggleClausesDrawer()" aria-expanded="true" aria-controls="clausesBody">
+            <span class="section-num">05</span>
+            <span class="clauses-heading">Referenced statutory extracts</span>
+            <span class="count-pill" id="retrievedCountBadge">0</span>
+            <svg class="chevron-icon open" id="clausesArrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+
+          <div class="clauses-toolbar no-print">
+            <label class="toggle-chip" title="Highlight matching words from your question">
+              <input type="checkbox" id="highlightToggle" checked onchange="toggleKeywordHighlights()" />
+              <span class="toggle-track"></span>
+              <span>Highlight matches</span>
+            </label>
+            <button type="button" class="btn-text-subtle" id="expandAllBtn" onclick="toggleExpandAllClauses()">Collapse all</button>
+          </div>
+        </div>
+
+        <div class="clauses-list" id="clausesBody"></div>
+      </section>
+
+      <!-- Disclaimer -->
+      <aside class="notice-strip" role="note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4" />
+          <path d="M12 8h.01" />
+        </svg>
+        <p>
+          <strong>Informational notice:</strong> This brief is generated by matching your note against a local collection of Indian statutory texts and example scenarios. Always confirm limitation dates, filing forums, and strategy with an enrolled advocate under the Advocates Act, 1961.
+        </p>
+      </aside>
+
+      <!-- Interactive Follow-up / Refine Box -->
+      <section class="refine-box no-print" id="refineBox">
+        <div class="refine-head">
+          <h3>Need a closer match?</h3>
+          <p>Add missing details—such as dates, amounts, written replies, or your state—and rerun this brief.</p>
+        </div>
+        <div class="refine-row">
+          <textarea
+            id="refineInput"
+            rows="2"
+            maxlength="2000"
+            placeholder="Refine or rewrite your situation…"
+          ></textarea>
+          <button type="button" class="btn-submit" id="refineSubmitBtn" onclick="submitRefinement()">
+            <span>Update brief</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+    </article>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/js/results.js"></script>
+</body>
+</html>
